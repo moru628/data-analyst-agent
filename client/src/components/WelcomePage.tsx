@@ -44,11 +44,11 @@ export default function WelcomePage({
 
           <button
             onClick={() =>
-              onInputChange("销售额最高的10个商品类别是什么？")
+              onInputChange("根据知识库，普通商品的无理由退货期限是多少天？信用卡退款一般多久到账？")
             }
           >
-            <strong>Top categories</strong>
-            <span>Discover your best-performing products</span>
+            <strong>Returns & refunds</strong>
+            <span>Explore return policies and refund timelines</span>
           </button>
 
           <button

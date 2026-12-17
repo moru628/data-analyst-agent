@@ -39,7 +39,18 @@ const app = express();
 
 const PORT = Number(process.env.PORT || 3000);
 
-app.use(cors());
+const allowedOrigins = [
+  "http://localhost:5173",
+  "http://localhost:4173",
+  process.env.FRONTEND_URL,
+].filter((origin): origin is string => Boolean(origin));
+
+app.use(
+  cors({
+    origin: allowedOrigins,
+  })
+);
+
 app.use(express.json());
 // app.use("/api/knowledge", knowledgeRoutes);
 
