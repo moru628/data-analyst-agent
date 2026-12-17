@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Original Olist datasets
+/documents/
+
+# Uploaded knowledge files
+uploads/
+
+# Database storage
+chroma_data/
+postgres_data/
+
+# Logs
+*.log
+logs/
+
+# Testing
+coverage/
+
+# IDE
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db

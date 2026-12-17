@@ -1,0 +1,11 @@
+﻿.conversation-delete-dialog { position: fixed; inset: 0; margin: auto; box-sizing: border-box; width: min(420px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 20px; border: 0; border-radius: 26px; background: #faf9f9; color: #141414; box-shadow: 0 12px 40px #0002; font-family: inherit; }
+.conversation-delete-dialog::backdrop { background: #0003; }
+.conversation-delete-dialog h2 { margin: 0 32px 4px 0; font-size: 22px; line-height: 30px; font-weight: 650; }
+.conversation-delete-dialog p { margin: 0; color: #909090; font-size: 17px; line-height: 24px; overflow-wrap: anywhere; }
+.delete-chat-close { position: absolute; top: 14px; right: 14px; width: 28px; height: 28px; border: 0; background: transparent; color: #444; font-size: 20px; cursor: pointer; }
+.delete-chat-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 14px; }
+.delete-chat-actions button { border: 0; border-radius: 999px; padding: 6px 18px; background: #eee; color: #161616; font: inherit; font-size: 16px; line-height: 20px; cursor: pointer; }
+.delete-chat-actions .delete-chat-confirm { background: #fbdada; color: #ff2424; }
+.delete-chat-actions button:hover { filter: brightness(.96); }
+.conversation-delete-dialog button:focus-visible { outline: 2px solid #777; outline-offset: 3px; }
+.conversation-delete-dialog button:disabled { cursor: wait; opacity: .6; }

@@ -1,0 +1,45 @@
+services:
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+
+    container_name: data-analyst-server
+
+    ports:
+      - "3000:3000"
+
+    env_file:
+      - ./server/.env
+
+    environment:
+      PORT: 3000
+      DB_HOST: host.docker.internal
+      CHROMA_HOST: chromadb
+      CHROMA_PORT: 8000
+      CHROMA_SSL: "false"
+      UPLOAD_DIR: /app/uploads
+
+    volumes:
+      - ./server/uploads:/app/uploads
+
+    depends_on:
+      - chromadb
+
+    restart: unless-stopped
+
+  chromadb:
+    image: chromadb/chroma:latest
+
+    container_name: data-analyst-chromadb
+
+    ports:
+      - "8000:8000"
+
+    volumes:
+      - chroma_data:/data
+
+    restart: unless-stopped
+
+volumes:
+  chroma_data:

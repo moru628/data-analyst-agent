@@ -1,0 +1,7 @@
+POST http://localhost:3000/api/chat
+Content-Type: application/json
+
+{
+  "conversationId": "test-002",
+  "message": "我刚才说我叫什么"
+}
