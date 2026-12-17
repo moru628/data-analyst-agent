@@ -2,10 +2,11 @@ import type {
   KnowledgeDocumentsResponse,
 } from "../types/knowledge";
 import type { KnowledgeDocument } from "../types/knowledge";
+import { BASE_URL } from "./config";
 
 export async function fetchKnowledgeDocuments() {
   const response = await fetch(
-    "http://localhost:3000/api/knowledge/documents"
+    `${BASE_URL}/knowledge/documents`
   );
 
   if (!response.ok) {
@@ -28,7 +29,7 @@ export async function uploadKnowledgeDocument(
   formData.append("file", file);
 
   const response = await fetch(
-    "http://localhost:3000/api/knowledge/documents",
+    `${BASE_URL}/knowledge/documents`,
     {
       method: "POST",
       body: formData,
@@ -46,7 +47,7 @@ export async function uploadKnowledgeDocument(
 
 export async function reindexKnowledgeDocument(id: string) {
   const response = await fetch(
-    `http://localhost:3000/api/knowledge/documents/${id}/reindex`,
+    `${BASE_URL}/knowledge/documents/${id}/reindex`,
     {
       method: "POST",
     },
@@ -63,7 +64,7 @@ export async function reindexKnowledgeDocument(id: string) {
 
 export async function deleteKnowledgeDocument(id: string) {
   const response = await fetch(
-    `http://localhost:3000/api/knowledge/documents/${id}`,
+    `${BASE_URL}/knowledge/documents/${id}`,
     {
       method: "DELETE",
     },

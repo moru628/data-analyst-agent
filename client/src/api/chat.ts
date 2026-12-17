@@ -3,6 +3,7 @@ import type { Conversation, Message } from "../types/chat";
 import type { ChartData } from "../types/chart";
 import type { AgentStatus } from "../types/chat";
 import type { KnowledgeSource } from "../types/chat";
+import { BASE_URL } from "./config";
 
 // 获取所有历史会话
 export async function fetchConversations() {
@@ -63,7 +64,7 @@ export async function streamChatMessage(
   message: string,
   onEvent: (event: StreamEvent) => void,
 ) {
-  const response = await fetch("http://localhost:3000/api/chat/stream", {
+  const response = await fetch(`${BASE_URL}/chat/stream`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
